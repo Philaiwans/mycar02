@@ -16,3 +16,13 @@ class LicensePlate(models.Model):
 
     def __str__(self):
         return f"{self.plate} - {self.province}"
+    
+    from django.db import models
+from django.utils import timezone
+
+class CarImage(models.Model):
+    image = models.ImageField("รูปรถ", upload_to="cars/")  # อัปโหลดได้เลย
+    uploaded_at = models.DateTimeField("วันที่อัปโหลด", default=timezone.now)
+
+    def __str__(self):
+        return f"CarImage {self.id}"

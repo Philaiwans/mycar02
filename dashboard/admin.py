@@ -61,3 +61,20 @@ class LicensePlateAdmin(admin.ModelAdmin):
     def clear_checkout(self, request, queryset):
         queryset.update(check_out=None)
     clear_checkout.short_description = "ล้างค่า 'เวลาออก'"
+
+
+from django.contrib import admin
+from .models import CarImage
+
+@admin.register(CarImage)
+class CarImageAdmin(admin.ModelAdmin):
+    list_display = ("id", "image_tag", "uploaded_at")
+    readonly_fields = ("uploaded_at", "image_tag")
+
+    # สร้าง thumbnail เล็ก ๆ ใน admin
+    def image_tag(self, obj):
+        if obj.image:
+            return f'<img src="{obj.image.url}" style="width:100px;height:auto;" />'
+        return "-"
+    image_tag.allow_tags = True
+    image_tag.short_description = "รูปตัวอย่าง"

@@ -1,7 +1,7 @@
 from django import forms
-from .models import LicensePlate
+from .models import CarImage
 
 class CarImageForm(forms.ModelForm):
     class Meta:
-        model = LicensePlate
-        fields = ['car_image']  # แค่รูป
+        model = CarImage
+        fields = ['image']
